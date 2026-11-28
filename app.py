@@ -6,9 +6,10 @@ st.set_page_config(page_title="MEDai - Medical Diagnostics", layout="wide")
 # Load data
 @st.cache_data
 def load_data():
-    return pd.read_csv("disease.csv")
+    return pd.read_csv("data/disease.csv")
 
-df = load_data()
+df = pd.read_csv("data/disease.csv")
+df.columns = df.columns.str.strip()
 
 
 
@@ -48,7 +49,7 @@ if st.button("Detect Disease"):
             break
 
     if matched is not None:
-        st.success(f"**Possible Disease:** {matched['Name']}")
+        st.success(f"**Possible Disease:** {matched['Disease']}")
         st.info(f"**Prevention:** {matched['Prevention']}")
         st.warning(f"**Treatment:** {matched['Treatment']}")
     else:
